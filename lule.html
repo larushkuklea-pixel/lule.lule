@@ -1,0 +1,676 @@
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LULE — Kozmetikë natyrale</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,400..600&family=Work+Sans:wght@300;400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cream:#FDF6F0;
+    --cream-deep:#F7EBE1;
+    --berry:#3D1F2E;
+    --berry-soft:#5C3450;
+    --rose:#F2A9BA;
+    --rose-deep:#E88BA3;
+    --mint:#C9E4D6;
+    --mint-deep:#9FC9B4;
+    --gold:#E8B24D;
+    --ink:#2A2028;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--cream);
+    color:var(--ink);
+    font-family:'Work Sans', sans-serif;
+    font-weight:400;
+    overflow-x:hidden;
+  }
+  h1,h2,h3{
+    font-family:'Fraunces', serif;
+    color:var(--berry);
+    line-height:1.05;
+    font-weight:500;
+  }
+  .eyebrow{
+    font-family:'Space Mono', monospace;
+    font-size:0.72rem;
+    letter-spacing:0.18em;
+    text-transform:uppercase;
+    color:var(--rose-deep);
+    font-weight:700;
+  }
+  a{color:inherit;text-decoration:none;}
+  img,svg{display:block;max-width:100%;}
+  button{font-family:inherit;cursor:pointer;border:none;background:none;}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 32px;}
+
+  @media (prefers-reduced-motion: reduce){
+    *{animation-duration:0.01ms !important; animation-iteration-count:1 !important; transition-duration:0.01ms !important;}
+  }
+
+  /* ---------- NAV ---------- */
+  nav{
+    position:sticky;top:0;z-index:50;
+    background:rgba(253,246,240,0.88);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid rgba(61,31,46,0.08);
+  }
+  nav .wrap{
+    display:flex;align-items:center;justify-content:space-between;
+    height:76px;
+  }
+  .logo{
+    display:flex;align-items:center;gap:10px;
+    font-family:'Fraunces', serif;
+    font-size:1.5rem;
+    font-weight:600;
+    color:var(--berry);
+    letter-spacing:0.01em;
+  }
+  .logo svg{width:30px;height:30px;}
+  .nav-links{
+    display:flex;gap:38px;
+    font-size:0.92rem;
+  }
+  .nav-links a{
+    position:relative;
+    padding:6px 0;
+    color:var(--berry-soft);
+    transition:color 0.25s;
+  }
+  .nav-links a::after{
+    content:'';position:absolute;left:0;bottom:0;
+    width:0;height:1.5px;background:var(--rose-deep);
+    transition:width 0.3s;
+  }
+  .nav-links a:hover{color:var(--berry);}
+  .nav-links a:hover::after{width:100%;}
+  .nav-cta{
+    background:var(--berry);
+    color:var(--cream);
+    padding:11px 24px;
+    border-radius:100px;
+    font-size:0.88rem;
+    font-weight:500;
+    transition:transform 0.25s, background 0.25s;
+  }
+  .nav-cta:hover{background:var(--berry-soft);transform:translateY(-1px);}
+  .burger{display:none;}
+
+  /* ---------- HERO ---------- */
+  .hero{
+    position:relative;
+    padding:88px 0 60px;
+    overflow:hidden;
+  }
+  .hero .wrap{
+    display:grid;
+    grid-template-columns:1.05fr 0.95fr;
+    gap:40px;
+    align-items:center;
+  }
+  .hero-copy h1{
+    font-size:clamp(2.6rem, 5vw, 4.3rem);
+    margin:18px 0 22px;
+    letter-spacing:-0.01em;
+  }
+  .hero-copy h1 em{
+    font-style:italic;
+    color:var(--rose-deep);
+  }
+  .hero-copy p{
+    font-size:1.08rem;
+    color:var(--berry-soft);
+    max-width:440px;
+    line-height:1.65;
+    margin-bottom:32px;
+  }
+  .hero-actions{display:flex;gap:16px;align-items:center;flex-wrap:wrap;}
+  .btn-primary{
+    background:var(--berry);
+    color:var(--cream);
+    padding:16px 32px;
+    border-radius:100px;
+    font-size:0.95rem;
+    font-weight:500;
+    transition:transform 0.25s, box-shadow 0.25s;
+    box-shadow:0 8px 24px rgba(61,31,46,0.18);
+  }
+  .btn-primary:hover{transform:translateY(-2px);box-shadow:0 12px 28px rgba(61,31,46,0.24);}
+  .btn-ghost{
+    display:flex;align-items:center;gap:10px;
+    font-size:0.95rem;font-weight:500;color:var(--berry);
+    padding:16px 6px;
+  }
+  .btn-ghost .play{
+    width:38px;height:38px;border-radius:50%;
+    background:var(--mint);
+    display:flex;align-items:center;justify-content:center;
+    transition:transform 0.25s;
+  }
+  .btn-ghost:hover .play{transform:scale(1.1);}
+
+  .hero-visual{
+    position:relative;
+    aspect-ratio:1/1.02;
+    display:flex;align-items:center;justify-content:center;
+  }
+  .bloom-field{width:100%;height:100%;}
+  .stat-chip{
+    position:absolute;
+    background:var(--cream);
+    border:1px solid rgba(61,31,46,0.1);
+    border-radius:18px;
+    padding:14px 18px;
+    box-shadow:0 14px 32px rgba(61,31,46,0.12);
+    font-family:'Space Mono', monospace;
+  }
+  .stat-chip .num{font-size:1.3rem;font-weight:700;color:var(--berry);}
+  .stat-chip .lbl{font-size:0.65rem;color:var(--berry-soft);letter-spacing:0.06em;text-transform:uppercase;}
+  .chip-1{top:6%;right:-2%;}
+  .chip-2{bottom:10%;left:-4%;}
+
+  /* ---------- MARQUEE ---------- */
+  .marquee{
+    border-top:1px solid rgba(61,31,46,0.1);
+    border-bottom:1px solid rgba(61,31,46,0.1);
+    padding:18px 0;
+    background:var(--cream-deep);
+    overflow:hidden;
+    white-space:nowrap;
+  }
+  .marquee-track{
+    display:inline-flex;
+    animation:scroll-left 26s linear infinite;
+  }
+  .marquee-track span{
+    font-family:'Fraunces', serif;
+    font-style:italic;
+    font-size:1.15rem;
+    color:var(--berry-soft);
+    padding:0 34px;
+    display:inline-flex;
+    align-items:center;
+    gap:34px;
+  }
+  .marquee-track span::after{content:'✿';color:var(--rose-deep);font-style:normal;font-size:0.9rem;}
+  @keyframes scroll-left{
+    from{transform:translateX(0);}
+    to{transform:translateX(-50%);}
+  }
+
+  /* ---------- SECTION SHARED ---------- */
+  section{padding:100px 0;}
+  .sec-head{
+    display:flex;justify-content:space-between;align-items:flex-end;
+    margin-bottom:52px;gap:24px;flex-wrap:wrap;
+  }
+  .sec-head h2{font-size:clamp(2rem, 3.4vw, 2.9rem);margin-top:12px;}
+  .sec-head p{color:var(--berry-soft);max-width:360px;line-height:1.6;font-size:0.98rem;}
+
+  /* ---------- PRODUCTS ---------- */
+  .prod-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:28px;
+  }
+  .prod-card{
+    background:var(--cream-deep);
+    border-radius:24px;
+    padding:26px;
+    position:relative;
+    transition:transform 0.35s, box-shadow 0.35s;
+    overflow:hidden;
+  }
+  .prod-card:hover{transform:translateY(-6px);box-shadow:0 20px 40px rgba(61,31,46,0.14);}
+  .prod-tag{
+    position:absolute;top:22px;left:22px;
+    background:var(--berry);
+    color:var(--cream);
+    font-family:'Space Mono',monospace;
+    font-size:0.62rem;
+    letter-spacing:0.08em;
+    text-transform:uppercase;
+    padding:5px 11px;
+    border-radius:100px;
+    z-index:2;
+  }
+  .prod-media{
+    aspect-ratio:1/1;
+    border-radius:18px;
+    margin-bottom:20px;
+    display:flex;align-items:center;justify-content:center;
+    position:relative;
+    overflow:hidden;
+  }
+  .prod-media svg{width:62%;height:62%;transition:transform 0.5s ease;}
+  .prod-card:hover .prod-media svg{transform:scale(1.08) rotate(-3deg);}
+  .prod-card h3{font-size:1.28rem;margin-bottom:6px;}
+  .prod-card .ingred{
+    font-size:0.84rem;color:var(--berry-soft);
+    margin-bottom:16px;line-height:1.5;
+  }
+  .prod-foot{display:flex;justify-content:space-between;align-items:center;}
+  .price{font-family:'Space Mono',monospace;font-weight:700;color:var(--berry);}
+  .add-btn{
+    width:40px;height:40px;border-radius:50%;
+    background:var(--berry);color:var(--cream);
+    display:flex;align-items:center;justify-content:center;
+    transition:background 0.25s, transform 0.25s;
+  }
+  .add-btn:hover{background:var(--rose-deep);transform:rotate(90deg);}
+
+  /* ---------- PHILOSOPHY ---------- */
+  .philosophy{background:var(--berry);color:var(--cream);border-radius:36px;margin:0 32px;padding:90px 0;}
+  .philosophy .wrap{padding:0 48px;}
+  .philosophy .eyebrow{color:var(--rose);}
+  .philosophy h2{color:var(--cream);font-size:clamp(1.9rem,3.2vw,2.7rem);margin:14px 0 44px;max-width:620px;}
+  .phil-grid{
+    display:grid;grid-template-columns:repeat(3,1fr);gap:36px;
+  }
+  .phil-item{border-top:1px solid rgba(253,246,240,0.2);padding-top:22px;}
+  .phil-item svg{width:38px;height:38px;margin-bottom:18px;}
+  .phil-item h3{color:var(--cream);font-size:1.2rem;margin-bottom:10px;font-weight:500;}
+  .phil-item p{color:rgba(253,246,240,0.72);font-size:0.92rem;line-height:1.6;}
+
+  /* ---------- TESTIMONIALS ---------- */
+  .testi-grid{
+    display:grid;grid-template-columns:repeat(3,1fr);gap:28px;
+  }
+  .testi-card{
+    background:var(--cream);
+    border:1px solid rgba(61,31,46,0.1);
+    border-radius:22px;
+    padding:30px;
+  }
+  .stars{color:var(--gold);letter-spacing:2px;margin-bottom:16px;font-size:0.95rem;}
+  .testi-card p{font-family:'Fraunces',serif;font-style:italic;font-size:1.08rem;color:var(--berry-soft);line-height:1.55;margin-bottom:20px;}
+  .testi-who{display:flex;align-items:center;gap:12px;}
+  .avatar{
+    width:38px;height:38px;border-radius:50%;
+    display:flex;align-items:center;justify-content:center;
+    font-family:'Fraunces',serif;font-weight:600;color:var(--berry);
+  }
+  .testi-who .name{font-size:0.88rem;font-weight:500;color:var(--ink);}
+  .testi-who .age{font-size:0.76rem;color:var(--berry-soft);}
+
+  /* ---------- NEWSLETTER ---------- */
+  .newsletter{
+    text-align:center;
+    padding:100px 0 60px;
+  }
+  .newsletter h2{font-size:clamp(2.1rem,4vw,3.2rem);max-width:620px;margin:16px auto 32px;}
+  .nl-form{
+    display:flex;max-width:440px;margin:0 auto;
+    background:var(--cream-deep);
+    border-radius:100px;
+    padding:6px;
+    border:1px solid rgba(61,31,46,0.12);
+  }
+  .nl-form input{
+    flex:1;background:none;border:none;padding:12px 18px;
+    font-family:'Work Sans',sans-serif;font-size:0.92rem;color:var(--ink);
+  }
+  .nl-form input:focus{outline:none;}
+  .nl-form input:focus-visible{outline:2px solid var(--rose-deep);outline-offset:2px;border-radius:100px;}
+  .nl-form button{
+    background:var(--berry);color:var(--cream);
+    padding:12px 26px;border-radius:100px;font-size:0.88rem;font-weight:500;
+    transition:background 0.25s;
+  }
+  .nl-form button:hover{background:var(--berry-soft);}
+  .nl-note{font-size:0.78rem;color:var(--berry-soft);margin-top:14px;}
+
+  /* ---------- FOOTER ---------- */
+  footer{border-top:1px solid rgba(61,31,46,0.1);padding:50px 0 34px;}
+  footer .wrap{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:20px;}
+  .foot-links{display:flex;gap:28px;font-size:0.86rem;color:var(--berry-soft);}
+  .foot-links a:hover{color:var(--berry);}
+  .foot-copy{font-size:0.8rem;color:var(--berry-soft);}
+
+  a:focus-visible, button:focus-visible{outline:2px solid var(--rose-deep);outline-offset:3px;border-radius:8px;}
+
+  /* ---------- RESPONSIVE ---------- */
+  @media (max-width: 880px){
+    .nav-links{display:none;}
+    .hero .wrap{grid-template-columns:1fr;}
+    .hero-visual{order:-1;max-width:340px;margin:0 auto;}
+    .prod-grid{grid-template-columns:repeat(2,1fr);}
+    .phil-grid{grid-template-columns:1fr;gap:26px;}
+    .testi-grid{grid-template-columns:1fr;}
+    .philosophy{margin:0 16px;padding:60px 0;}
+    section{padding:70px 0;}
+  }
+  @media (max-width: 560px){
+    .prod-grid{grid-template-columns:1fr;}
+    .wrap{padding:0 20px;}
+    .stat-chip{padding:10px 13px;}
+    .chip-1{top:2%;right:0;}
+    .chip-2{bottom:2%;left:0;}
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <div class="logo">
+      <svg viewBox="0 0 40 40" fill="none">
+        <g id="nav-flower">
+          <ellipse cx="20" cy="12" rx="6" ry="9" fill="#F2A9BA" transform="rotate(0 20 20)"/>
+          <ellipse cx="20" cy="12" rx="6" ry="9" fill="#E88BA3" transform="rotate(72 20 20)"/>
+          <ellipse cx="20" cy="12" rx="6" ry="9" fill="#F2A9BA" transform="rotate(144 20 20)"/>
+          <ellipse cx="20" cy="12" rx="6" ry="9" fill="#E88BA3" transform="rotate(216 20 20)"/>
+          <ellipse cx="20" cy="12" rx="6" ry="9" fill="#F2A9BA" transform="rotate(288 20 20)"/>
+          <circle cx="20" cy="20" r="4.5" fill="#E8B24D"/>
+        </g>
+      </svg>
+      LULE
+    </div>
+    <div class="nav-links">
+      <a href="#produkte">Produktet</a>
+      <a href="#filozofia">Filozofia</a>
+      <a href="#deshmi">Dëshmi</a>
+      <a href="#abonim">Abonohu</a>
+    </div>
+    <a href="#produkte" class="nav-cta">Bli tani</a>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="wrap">
+    <div class="hero-copy">
+      <span class="eyebrow">Kozmetikë e butë, 100% bimore</span>
+      <h1>Lëkura jote,<br><em>një kopsht</em> në lulëzim.</h1>
+      <p>LULE krijon produkte kujdesi për vajza që duan të ndihen mirë në lëkurën e tyre — pa alkool, pa parabene, vetëm përbërës që natyra vetë do t'i miratonte.</p>
+      <div class="hero-actions">
+        <a href="#produkte" class="btn-primary">Zbulo koleksionin</a>
+        <a href="#filozofia" class="btn-ghost">
+          <span class="play">
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M3 2L12 7L3 12V2Z" fill="#3D1F2E"/></svg>
+          </span>
+          Si i bëjmë
+        </a>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <svg class="bloom-field" viewBox="0 0 420 440" fill="none">
+        <circle cx="210" cy="220" r="190" fill="#F7EBE1"/>
+        <g id="hero-bloom" style="transform-origin:210px 190px;">
+          <ellipse cx="210" cy="140" rx="34" ry="52" fill="#F2A9BA"/>
+          <ellipse cx="210" cy="140" rx="34" ry="52" fill="#E88BA3" transform="rotate(72 210 190)"/>
+          <ellipse cx="210" cy="140" rx="34" ry="52" fill="#F2A9BA" transform="rotate(144 210 190)"/>
+          <ellipse cx="210" cy="140" rx="34" ry="52" fill="#E88BA3" transform="rotate(216 210 190)"/>
+          <ellipse cx="210" cy="140" rx="34" ry="52" fill="#F2A9BA" transform="rotate(288 210 190)"/>
+          <circle cx="210" cy="190" r="26" fill="#E8B24D"/>
+        </g>
+        <path d="M210 250 C 190 300, 190 340, 210 380" stroke="#9FC9B4" stroke-width="6" fill="none" stroke-linecap="round"/>
+        <ellipse cx="182" cy="310" rx="20" ry="10" fill="#C9E4D6" transform="rotate(-30 182 310)"/>
+        <ellipse cx="236" cy="345" rx="20" ry="10" fill="#C9E4D6" transform="rotate(25 236 345)"/>
+      </svg>
+      <div class="stat-chip chip-1">
+        <div class="num">100%</div>
+        <div class="lbl">Vegan</div>
+      </div>
+      <div class="stat-chip chip-2">
+        <div class="num">12k+</div>
+        <div class="lbl">Vajza të lumtura</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="marquee">
+  <div class="marquee-track">
+    <span>Pa parabene</span><span>Pa alkool</span><span>Testuar dermatologjikisht</span><span>Ambalazhim i riciklueshëm</span><span>Bërë me dashuri në Ballkan</span>
+    <span>Pa parabene</span><span>Pa alkool</span><span>Testuar dermatologjikisht</span><span>Ambalazhim i riciklueshëm</span><span>Bërë me dashuri në Ballkan</span>
+  </div>
+</div>
+
+<section id="produkte">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <span class="eyebrow">Koleksioni</span>
+        <h2>Rutina jote e re<br>e preferuar</h2>
+      </div>
+      <p>Gjashtë produkte thelbësore, secili i formuluar për lëkurë të re, të ndjeshme dhe plot energji.</p>
+    </div>
+
+    <div class="prod-grid">
+
+      <div class="prod-card">
+        <span class="prod-tag">Bestseller</span>
+        <div class="prod-media" style="background:#F4D9DF;">
+          <svg viewBox="0 0 100 100" fill="none">
+            <rect x="35" y="20" width="30" height="60" rx="10" fill="#fff" opacity="0.9"/>
+            <rect x="40" y="14" width="20" height="12" rx="4" fill="#E88BA3"/>
+            <circle cx="50" cy="55" r="10" fill="#F2A9BA"/>
+          </svg>
+        </div>
+        <h3>Serum me Vitaminë C</h3>
+        <p class="ingred">Portokall, hialuronik, aloe vera</p>
+        <div class="prod-foot">
+          <span class="price">2 400 L</span>
+          <button class="add-btn" aria-label="Shto në shportë">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M8 3V13M3 8H13" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="prod-card">
+        <div class="prod-media" style="background:#DCEBE0;">
+          <svg viewBox="0 0 100 100" fill="none">
+            <ellipse cx="50" cy="55" rx="26" ry="30" fill="#fff" opacity="0.9"/>
+            <ellipse cx="50" cy="30" rx="14" ry="9" fill="#9FC9B4"/>
+            <circle cx="50" cy="55" r="9" fill="#C9E4D6"/>
+          </svg>
+        </div>
+        <h3>Kremë Bajame &amp; Mjaltë</h3>
+        <p class="ingred">Vaj bajamesh, mjaltë, dyllë luleblini</p>
+        <div class="prod-foot">
+          <span class="price">1 900 L</span>
+          <button class="add-btn" aria-label="Shto në shportë">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M8 3V13M3 8H13" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="prod-card">
+        <span class="prod-tag">E re</span>
+        <div class="prod-media" style="background:#F6E4C9;">
+          <svg viewBox="0 0 100 100" fill="none">
+            <rect x="38" y="18" width="24" height="55" rx="12" fill="#fff" opacity="0.9"/>
+            <rect x="42" y="12" width="16" height="10" rx="4" fill="#E8B24D"/>
+            <circle cx="50" cy="45" r="7" fill="#F2A9BA"/>
+          </svg>
+        </div>
+        <h3>Balsam Buzësh Trëndafili</h3>
+        <p class="ingred">Vaj kokosi, dyllë bletësh, ekstrakt trëndafili</p>
+        <div class="prod-foot">
+          <span class="price">900 L</span>
+          <button class="add-btn" aria-label="Shto në shportë">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M8 3V13M3 8H13" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="prod-card">
+        <div class="prod-media" style="background:#F4D9DF;">
+          <svg viewBox="0 0 100 100" fill="none">
+            <circle cx="50" cy="52" r="28" fill="#fff" opacity="0.9"/>
+            <circle cx="50" cy="52" r="16" fill="#F2A9BA"/>
+            <circle cx="50" cy="52" r="6" fill="#E88BA3"/>
+          </svg>
+        </div>
+        <h3>Maskë Argjile Rozë</h3>
+        <p class="ingred">Argjilë rozë, çaj jeshil, ujë lulekamomili</p>
+        <div class="prod-foot">
+          <span class="price">1 600 L</span>
+          <button class="add-btn" aria-label="Shto në shportë">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M8 3V13M3 8H13" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="prod-card">
+        <div class="prod-media" style="background:#DCEBE0;">
+          <svg viewBox="0 0 100 100" fill="none">
+            <rect x="30" y="35" width="40" height="30" rx="15" fill="#fff" opacity="0.9"/>
+            <circle cx="42" cy="50" r="6" fill="#9FC9B4"/>
+            <circle cx="58" cy="50" r="6" fill="#C9E4D6"/>
+          </svg>
+        </div>
+        <h3>Tonik Freskues Mente</h3>
+        <p class="ingred">Mente, hamamelis, ujë kastraveci</p>
+        <div class="prod-foot">
+          <span class="price">1 500 L</span>
+          <button class="add-btn" aria-label="Shto në shportë">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M8 3V13M3 8H13" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="prod-card">
+        <span class="prod-tag">Kufi i kufizuar</span>
+        <div class="prod-media" style="background:#F6E4C9;">
+          <svg viewBox="0 0 100 100" fill="none">
+            <ellipse cx="50" cy="52" rx="24" ry="18" fill="#fff" opacity="0.9"/>
+            <ellipse cx="50" cy="52" rx="12" ry="8" fill="#E8B24D"/>
+          </svg>
+        </div>
+        <h3>Krem Sysh Anti-Lodhje</h3>
+        <p class="ingred">Kafeinë, hialuronik, ekstrakt kastraveci</p>
+        <div class="prod-foot">
+          <span class="price">2 100 L</span>
+          <button class="add-btn" aria-label="Shto në shportë">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M8 3V13M3 8H13" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+          </button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section id="filozofia">
+  <div class="wrap">
+    <div class="philosophy">
+      <div class="wrap">
+        <span class="eyebrow">Filozofia jonë</span>
+        <h2>Beauty nuk duhet të fshehë atë që je — duhet ta nxjerrë në pah.</h2>
+        <div class="phil-grid">
+          <div class="phil-item">
+            <svg viewBox="0 0 38 38" fill="none"><circle cx="19" cy="19" r="16" stroke="#F2A9BA" stroke-width="2"/><path d="M12 19L17 24L27 13" stroke="#F2A9BA" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <h3>Përbërës të vërtetë</h3>
+            <p>Çdo etiketë lexohet lehtë. Nëse gjyshja nuk do ta njihte fjalën, ne nuk e përdorim.</p>
+          </div>
+          <div class="phil-item">
+            <svg viewBox="0 0 38 38" fill="none"><path d="M19 6C24 12 30 15 30 22C30 27.5 25 32 19 32C13 32 8 27.5 8 22C8 15 14 12 19 6Z" stroke="#C9E4D6" stroke-width="2"/></svg>
+            <h3>E butë me lëkurën</h3>
+            <p>Formula pa alkool dhe pa parabene, testuar posaçërisht për lëkurë të re dhe të ndjeshme.</p>
+          </div>
+          <div class="phil-item">
+            <svg viewBox="0 0 38 38" fill="none"><rect x="8" y="8" width="22" height="22" rx="6" stroke="#E8B24D" stroke-width="2"/><path d="M8 16H30" stroke="#E8B24D" stroke-width="2"/></svg>
+            <h3>Ambalazhim i ndërgjegjshëm</h3>
+            <p>Xhama dhe letra e riciklueshme zëvendësojnë plastikën kudo që është e mundur.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="deshmi">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <span class="eyebrow">Dëshmi</span>
+        <h2>Fjalë nga vajzat<br>që na besojnë</h2>
+      </div>
+      <p>S'ka reklamë më të mirë se lëkura që flet vetë.</p>
+    </div>
+    <div class="testi-grid">
+      <div class="testi-card">
+        <div class="stars">★★★★★</div>
+        <p>"Seruumi me vitaminë C më ndryshoi rutinën e mëngjesit. Lëkura më duket më e ndritshme që në javën e parë."</p>
+        <div class="testi-who">
+          <div class="avatar" style="background:#F4D9DF;">A</div>
+          <div><div class="name">Ana K.</div><div class="age">17 vjeç</div></div>
+        </div>
+      </div>
+      <div class="testi-card">
+        <div class="stars">★★★★★</div>
+        <p>"Maska me argjilë rozë e qetëson lëkurën time të ndjeshme pa e tharë. E përdor çdo të diel si ritual."</p>
+        <div class="testi-who">
+          <div class="avatar" style="background:#DCEBE0;">E</div>
+          <div><div class="name">Erisa M.</div><div class="age">19 vjeç</div></div>
+        </div>
+      </div>
+      <div class="testi-card">
+        <div class="stars">★★★★★</div>
+        <p>"Më në fund produkte që flasin gjuhën time — të thjeshta, të sinqerta dhe që vërtet funksionojnë."</p>
+        <div class="testi-who">
+          <div class="avatar" style="background:#F6E4C9;">L</div>
+          <div><div class="name">Lira D.</div><div class="age">16 vjeç</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="abonim" class="newsletter">
+  <div class="wrap">
+    <span class="eyebrow">Klubi LULE</span>
+    <h2>Merr 15% zbritje në porosinë e parë</h2>
+    <form class="nl-form" onsubmit="event.preventDefault(); this.querySelector('button').textContent='Faleminderit! ✿';">
+      <input type="email" placeholder="email-i yt" required aria-label="Email">
+      <button type="submit">Abonohu</button>
+    </form>
+    <p class="nl-note">Pa spam, vetëm lule dhe zbritje herë pas here.</p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="logo" style="font-size:1.2rem;">
+      <svg viewBox="0 0 40 40" fill="none" width="24" height="24">
+        <ellipse cx="20" cy="12" rx="6" ry="9" fill="#F2A9BA" transform="rotate(0 20 20)"/>
+        <ellipse cx="20" cy="12" rx="6" ry="9" fill="#E88BA3" transform="rotate(72 20 20)"/>
+        <ellipse cx="20" cy="12" rx="6" ry="9" fill="#F2A9BA" transform="rotate(144 20 20)"/>
+        <ellipse cx="20" cy="12" rx="6" ry="9" fill="#E88BA3" transform="rotate(216 20 20)"/>
+        <ellipse cx="20" cy="12" rx="6" ry="9" fill="#F2A9BA" transform="rotate(288 20 20)"/>
+        <circle cx="20" cy="20" r="4.5" fill="#E8B24D"/>
+      </svg>
+      LULE
+    </div>
+    <div class="foot-links">
+      <a href="#produkte">Produktet</a>
+      <a href="#filozofia">Filozofia</a>
+      <a href="#deshmi">Dëshmi</a>
+    </div>
+    <div class="foot-copy">© 2026 LULE Cosmetics. Të gjitha të drejtat e rezervuara.</div>
+  </div>
+</footer>
+
+<script>
+  // Gentle bloom-open animation on hero flower load
+  const bloom = document.getElementById('hero-bloom');
+  if (bloom && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    bloom.style.transform = 'scale(0.4) rotate(-20deg)';
+    bloom.style.opacity = '0';
+    bloom.style.transition = 'transform 1.1s cubic-bezier(.2,.8,.2,1), opacity 1.1s ease';
+    requestAnimationFrame(() => {
+      setTimeout(() => {
+        bloom.style.transform = 'scale(1) rotate(0deg)';
+        bloom.style.opacity = '1';
+      }, 150);
+    });
+  }
+</script>
+
+</body>
+</html>
